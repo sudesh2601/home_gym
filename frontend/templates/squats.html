@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Squat Detector</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #111;
+            color: white;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background: limegreen;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .result {
+            font-size: 22px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🏋 Squat Detector</h1>
+
+<button onclick="startSession()">Start Squats</button>
+
+<div class="result">
+    <p>Correct Squats: <span id="correct">0</span></p>
+    <p>Wrong Squats: <span id="wrong">0</span></p>
+</div>
+
+<script>
+function startSession() {
+    fetch('/start')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("correct").innerText = data.correct;
+        document.getElementById("wrong").innerText = data.wrong;
+    });
+}
+</script>
+
+</body>
+</html>

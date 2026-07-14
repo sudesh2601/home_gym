@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workout Guide</title>
+    <style>
+        /* ==========================
+           Global Styles
+        ========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* ==========================
+           Container
+        ========================== */
+        .container {
+            background-color: #fff;
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 550px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        /* ==========================
+           Back Button (Top Right)
+        ========================== */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px; /* Moved to right */
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================
+           Inputs & Selects
+        ========================== */
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 8px rgba(76,175,80,0.5);
+        }
+
+        /* ==========================
+           Button
+        ========================== */
+        button {
+            width: 100%;
+            padding: 14px 0;
+            border: none;
+            border-radius: 50px;
+            background-color: #4CAF50;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================
+           Error Message
+        ========================== */
+        p[style*="color:red"] {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* ==========================
+           Table
+        ========================== */
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1.05rem;
+        }
+
+        td {
+            background-color: #f9f9f9;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f1f1f1;
+        }
+
+        tr:hover td {
+            background-color: #e0f7e0;
+            transition: background-color 0.3s ease;
+        }
+
+        /* ==========================
+           Responsive
+        ========================== */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            button, .back-btn {
+                font-size: 1rem;
+                padding: 12px 0;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            input, select, button, .back-btn {
+                font-size: 0.95rem;
+                padding: 10px 12px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Back Button Top Right -->
+    <a href="{{ url_for('page1') }}" class="back-btn">&larr; Back</a>
+
+    <h1>Personalized Workout Guide</h1>
+
+    {% if error %}
+        <p style="color:red;">Error: {{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Age (years):</label>
+        <input type="number" name="age" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Height (cm):</label>
+        <input type="number" step="0.1" name="height" required>
+
+        <label>Weight (kg):</label>
+        <input type="number" step="0.1" name="weight" required>
+
+        <label>Average Daily Calories (kcal):</label>
+        <input type="number" step="1" name="calories" required>
+
+        <label>Body Type:</label>
+        <select name="body_type" required>
+            <option value="">Select</option>
+            <option>Ectomorph</option>
+            <option>Mesomorph</option>
+            <option>Endomorph</option>
+            <option>Not sure</option>
+        </select>
+
+        <label>Sleep Duration (hours):</label>
+        <input type="number" step="0.1" name="sleep" required>
+
+        <label>Stress Level:</label>
+        <select name="stress" required>
+            <option value="">Select</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <button type="submit">Get Workout</button>
+    </form>
+
+    {% if submitted %}
+        <h2>Recommended Workout</h2>
+        <table>
+            <tr>
+                <th>Exercise</th>
+                <th>Minutes</th>
+                <th>Reps</th>
+            </tr>
+            {% for item in results %}
+            <tr>
+                <td>{{ item.exercise }}</td>
+                <td>{{ item.minutes }}</td>
+                <td>{{ item.reps }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

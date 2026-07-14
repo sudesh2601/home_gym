@@ -1,0 +1,10 @@
+parameter,landmark_or_angle,condition,min_value,max_value,feedback
+
+body_alignment,shoulder_hip_ankle_angle,between,160,180,Keep your body straight
+knee_drive,hip_knee_shoulder_angle,less_than,90,NA,Drive your knee closer to chest
+arm_stability,shoulder_wrist_vertical_distance,less_than,40,NA,Keep shoulders over wrists
+hip_control,hip_vertical_variation,less_than,30,NA,Do not bounce your hips
+core_stability,hip_angle_variation,less_than,8,NA,Engage your core
+leg_extension,knee_angle_back_leg,between,160,180,Extend the back leg fully
+neck_alignment,ear_shoulder_hip_angle,between,160,180,Keep neck neutral
+tempo_control,knee_switch_time,less_than,1.2,NA,Maintain good speed

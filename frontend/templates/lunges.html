@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lunge Trainer</title>
+</head>
+<body>
+    <h1>Lunge AI Trainer</h1>
+    <p>Click the button to start your Lunge session:</p>
+    <button onclick="startLunge()">Start Lunges</button>
+
+    <h3>Results:</h3>
+    <p id="results"></p>
+
+    <a href="/page1">Back</a>
+
+    <script>
+        function startLunge() {
+            document.getElementById("results").innerText = "Starting camera...";
+            fetch("/start_lunges")
+            .then(res => res.json())
+            .then(data => {
+                if(data.error){
+                    document.getElementById("results").innerText = "Error: " + data.error;
+                } else {
+                    document.getElementById("results").innerText =
+                    `Correct reps: ${data.correct_reps}, Incorrect reps: ${data.incorrect_reps}`;
+                }
+            })
+            .catch(err => {
+                document.getElementById("results").innerText = "Error: " + err;
+            });
+        }
+    </script>
+</body>
+</html>
+

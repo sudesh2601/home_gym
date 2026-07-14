@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pushup Detection</title>
+</head>
+<body>
+
+<h2>Pushup Detection</h2>
+
+<button onclick="startPushup()">Start Pushup</button>
+
+<h3 id="result"></h3>
+
+<script>
+function startPushup(){
+    fetch('/start_pushup')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "Correct Pushups: " + data.correct_count +
+            "<br>Wrong Pushups: " + data.wrong_count;
+    });
+}
+</script>
+
+</body>
+</html>

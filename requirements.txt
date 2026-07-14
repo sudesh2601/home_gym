@@ -1,0 +1,19 @@
+Flask==3.1.3
+Flask-Mail==0.10.0
+mysql-connector-python==9.6.0
+
+# ML / data
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+
+# Pose estimation / CV
+mediapipe==0.10.14
+opencv-contrib-python==4.13.0.92
+protobuf>=4.25.3,<5
+
+# mediapipe runtime deps (explicit for reproducibility)
+absl-py==2.4.0
+flatbuffers==25.12.19
+matplotlib==3.10.8
+sounddevice==0.5.5

@@ -1,0 +1,6 @@
+exercise,stage,metric,operator,value,description
+pushup,up,elbow_angle,>=,160,Arms fully extended
+pushup,down,elbow_angle,<=,90,Chest close to ground
+pushup,form,body_alignment,>=,170,Straight body line
+pushup,form,hip_drop,<=,10,Hips not sagging
+pushup,rep_condition,transition,down_to_up,1,Valid push-up counted

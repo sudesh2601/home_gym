@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mountain Climber AI</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            background: limegreen;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔥 Mountain Climber Detector</h1>
+
+<button onclick="startSession()">Start Exercise</button>
+
+<div class="result">
+    <p>Correct Reps: <span id="correct">0</span></p>
+    <p>Incorrect Reps: <span id="incorrect">0</span></p>
+</div>
+
+<script>
+function startSession() {
+    fetch('/start')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("correct").innerText = data.correct;
+        document.getElementById("incorrect").innerText = data.incorrect;
+    });
+}
+</script>
+
+</body>
+</html>

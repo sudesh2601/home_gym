@@ -1,0 +1,11 @@
+parameter,landmark_or_angle,condition,min_value,max_value,feedback
+
+squat_depth,knee_angle,less_than,100,NA,Bend knees deeper
+back_alignment_squat,shoulder_hip_angle,between,150,180,Keep back straight in squat
+plank_alignment,shoulder_hip_ankle_angle,between,160,180,Maintain straight plank
+pushup_depth,elbow_angle,less_than,90,NA,Lower chest properly
+pushup_extension,elbow_angle,greater_than,160,NA,Fully extend arms
+jump_extension,hip_knee_ankle_angle,between,160,180,Jump fully extended
+arm_raise,shoulder_elbow_wrist_angle,greater_than,150,NA,Raise hands overhead
+core_stability,hip_angle_variation,less_than,10,NA,Engage your core
+tempo_control,full_cycle_time,between,1.5,5,Maintain proper speed

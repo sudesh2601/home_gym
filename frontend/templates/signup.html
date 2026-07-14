@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Sign Up</h2>
+
+    <input type="text" id="username" placeholder="Username" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <button onclick="sendOtp()">Send OTP</button><br>
+
+    <input type="number" id="otp" placeholder="Enter OTP" style="display:none;"><br>
+    <button id="verifyBtn" onclick="verifyOtp()" style="display:none;">Verify OTP</button><br>
+
+    <input type="password" id="password" placeholder="Password" style="display:none;"><br>
+    <input type="password" id="confirm_password" placeholder="Confirm Password" style="display:none;"><br>
+    <button id="createBtn" onclick="createAccount()" style="display:none;">Create Account</button>
+</div>
+
+<script>
+function sendOtp() {
+    let email = document.getElementById("email").value;
+
+    fetch('/send_otp', {
+        method: 'POST',
+        body: new URLSearchParams({ email: email })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("OTP Sent!");
+            document.getElementById("otp").style.display = 'block';
+            document.getElementById("verifyBtn").style.display = 'block';
+        } else {
+            alert(data.message || data.error);
+        }
+    });
+}
+
+function verifyOtp() {
+    let email = document.getElementById("email").value;
+    let otp = document.getElementById("otp").value;
+
+    fetch('/verify_otp', {
+        method: 'POST',
+        body: new URLSearchParams({ email: email, otp: otp })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("OTP Verified!");
+            document.getElementById("password").style.display = 'block';
+            document.getElementById("confirm_password").style.display = 'block';
+            document.getElementById("createBtn").style.display = 'block';
+        } else {
+            alert("Invalid OTP");
+        }
+    });
+}
+
+function createAccount() {
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm_password").value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    fetch('/create_account', {
+        method: 'POST',
+        body: new URLSearchParams({
+            username: username,
+            email: email,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Account Created!");
+            window.location.href = "/login";
+        } else {
+            alert(data.error);
+        }
+    });
+}
+</script>
+</body>
+</html>
